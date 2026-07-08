@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team — HINHR Consultancy Limited</title>
+<meta name="description" content="Meet the HINHR team: Stellah Kemunto (HR), Zablon Onsembe (Advocate), David Akunga (Technology).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  .team-detail { background: var(--cream); padding: 60px 40px 100px; }
+  .member {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: center;
+    padding: 80px 0;
+    scroll-margin-top: 120px;
+    border-bottom: 1px solid rgba(26,15,15,0.08);
+  }
+  .member:last-child { border-bottom: none; }
+  .member.reverse { grid-template-columns: 1.4fr 1fr; }
+  .member.reverse .member-visual { order: 2; }
+  .member.reverse .member-info { order: 1; }
+  .member-visual {
+    height: 500px;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .member.tan .member-visual { background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%); }
+  .member.ink .member-visual { background: linear-gradient(135deg, var(--ink) 0%, var(--red-deep) 100%); }
+  .member-visual::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.12) 0%, transparent 55%);
+    animation: rotate 20s linear infinite;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .avatar-lg {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 4px solid rgba(255, 255, 255, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 4.5rem; font-weight: 800;
+    color: white;
+    position: relative; z-index: 2;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  }
+  .member-info .eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(176, 30, 46, 0.1);
+    color: var(--red);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .member.tan .member-info .eyebrow { background: rgba(200, 153, 104, 0.15); color: #7a5c34; }
+  .member.ink .member-info .eyebrow { background: rgba(26, 15, 15, 0.1); color: var(--ink); }
+  .member-info h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 8px;
+  }
+  .member-role {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+  }
+  .member.tan .member-role { color: #7a5c34; }
+  .member.ink .member-role { color: var(--ink); }
+  .member-info p { color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 20px; }
+  .member-expertise {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .expertise-pill {
+    padding: 10px 16px;
+    background: white;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .expertise-pill::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  .member.tan .expertise-pill::before { background: var(--tan); }
+  .member.ink .expertise-pill::before { background: var(--ink); }
+  .member-contact { display: flex; gap: 12px; flex-wrap: wrap; }
+  .member-contact a {
+    padding: 12px 20px;
+    background: white;
+    border-radius: 100px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: var(--shadow-sm);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.3s;
+  }
+  .member-contact a:hover { transform: translateY(-3px); }
+  .member-contact a.primary {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: white;
+  }
+
+  /* Culture section */
+  .culture {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 100px 40px;
+    text-align: center;
+  }
+  .culture .section-title { color: var(--cream); }
+  .culture .section-sub { color: rgba(250, 245, 238, 0.7); }
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 60px auto 0;
+  }
+  .culture-card {
+    padding: 40px 28px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 20px;
+    border: 1px solid rgba(200, 153, 104, 0.15);
+    transition: transform 0.4s, border-color 0.4s;
+  }
+  .culture-card:hover { transform: translateY(-8px); border-color: var(--tan); }
+  .culture-icon { font-size: 40px; margin-bottom: 20px; }
+  .culture-card h4 { color: var(--cream); margin-bottom: 12px; font-size: 1.3rem; }
+  .culture-card p { color: rgba(250, 245, 238, 0.7); font-size: 15px; }
+
+  /* Join us */
+  .join {
+    background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%);
+    color: white;
+    padding: 100px 40px;
+    text-align: center;
+  }
+  .join h2 {
+    color: white;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 20px;
+  }
+  .join p {
+    color: rgba(255,255,255,0.9);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-size: 1.15rem;
+  }
+  .join .btn-primary {
+    background: white;
+    color: #7a5c34;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+  .join .btn-primary:hover { background: var(--cream); }
+
+  @media (max-width: 968px) {
+    .team-detail { padding: 40px 20px 60px; }
+    .member, .member.reverse {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 40px 0;
+    }
+    .member.reverse .member-visual { order: 1; }
+    .member.reverse .member-info { order: 2; }
+    .member-visual { height: 380px; }
+    .avatar-lg { width: 170px; height: 170px; font-size: 3.5rem; }
+    .culture-grid { grid-template-columns: 1fr; }
+    .culture, .join { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Team</span></div>
+    <div class="eyebrow">Our People</div>
+    <h1>A small team. <em>Serious range.</em></h1>
+    <p>Three specialists — HR strategy, employment law, technology — covering every angle of the modern workplace.</p>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="team-detail">
+  <div class="container">
+
+    <div class="member" id="stellah">
+      <div class="member-visual" data-reveal>
+        <div class="avatar-lg">SK</div>
+      </div>
+      <div class="member-info" data-reveal>
+        <div class="eyebrow">Founding Consultant</div>
+        <h2>Stellah Kemunto</h2>
+        <div class="member-role">HR Lead & Founding Consultant</div>
+        <p>Stellah is the HR strategist steering HINHR's client work — from talent acquisition and performance management to wellness, coaching and organisational transformation. She combines classical HR discipline with a modern view of what work should feel like for the people doing it.</p>
+        <p>Her focus: making sure every engagement delivers something a client's team can actually use on Monday morning — not just a report that sits on a shelf.</p>
+        <div class="member-expertise">
+          <div class="expertise-pill">Talent Strategy</div>
+          <div class="expertise-pill">Performance Systems</div>
+          <div class="expertise-pill">Executive Coaching</div>
+          <div class="expertise-pill">Wellness Programmes</div>
+          <div class="expertise-pill">Change Management</div>
+          <div class="expertise-pill">Public & Private Sector</div>
+        </div>
+        <div class="member-contact">
+          <a href="https://wa.me/254734416433?text=Hello%20Stellah%20from%20HINHR" target="_blank" rel="noopener" class="primary">
+            WhatsApp
+          </a>
+          <a href="mailto:hinhrconsultancy@yahoo.com?subject=For%20Stellah%20Kemunto">Email</a>
+          <a href="book.html">Book Meeting</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="member reverse tan" id="zablon">
+      <div class="member-visual" data-reveal>
+        <div class="avatar-lg">ZO</div>
+      </div>
+      <div class="member-info" data-reveal>
+        <div class="eyebrow">Legal Practice</div>
+        <h2>Zablon Onsembe</h2>
+        <div class="member-role">Advocate · Legal & Compliance Lead</div>
+        <p>Zablon is an Advocate of the High Court of Kenya, advising HINHR clients on employment law, labour relations, contracts, HR policy design and the Occupational Safety and Health framework. Every recommendation we make is stress-tested for legal exposure before it ever reaches you.</p>
+        <p>His focus: making sure clients avoid the labour disputes that cost the most — the ones that could have been prevented by a well-drafted handbook or a compliant termination process.</p>
+        <div class="member-expertise">
+          <div class="expertise-pill">Employment Law</div>
+          <div class="expertise-pill">Labour Relations</div>
+          <div class="expertise-pill">Employment Contracts</div>
+          <div class="expertise-pill">OSH Compliance</div>
+          <div class="expertise-pill">Employee Handbooks</div>
+          <div class="expertise-pill">Disciplinary Frameworks</div>
+        </div>
+        <div class="member-contact">
+          <a href="https://wa.me/254734416433?text=Hello%20Zablon%20from%20HINHR" target="_blank" rel="noopener" class="primary">
+            WhatsApp
+          </a>
+          <a href="mailto:hinhrconsultancy@yahoo.com?subject=For%20Zablon%20Onsembe">Email</a>
+          <a href="book.html">Book Meeting</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="member ink" id="david">
+      <div class="member-visual" data-reveal>
+        <div class="avatar-lg">DA</div>
+      </div>
+      <div class="member-info" data-reveal>
+        <div class="eyebrow">Technology & Digital</div>
+        <h2>David Akunga</h2>
+        <div class="member-role">Technology Lead · Digital HR & Responsible AI</div>
+        <p>David builds the digital layer of the practice — performance management systems, HR dashboards, responsible-AI tooling and the technology backbone that turns HR advice into daily practice. He's the bridge between what an organisation needs to do and how to actually do it at scale.</p>
+        <p>His focus: making sure the tools we recommend match your organisation's size, budget and technical maturity — not the tools a vendor is trying to sell you.</p>
+        <div class="member-expertise">
+          <div class="expertise-pill">Performance Systems</div>
+          <div class="expertise-pill">HR Dashboards</div>
+          <div class="expertise-pill">Responsible AI</div>
+          <div class="expertise-pill">Data Protection</div>
+          <div class="expertise-pill">Systems Design</div>
+          <div class="expertise-pill">Public-Service Tech</div>
+        </div>
+        <div class="member-contact">
+          <a href="https://wa.me/254734416433?text=Hello%20David%20from%20HINHR" target="_blank" rel="noopener" class="primary">
+            WhatsApp
+          </a>
+          <a href="mailto:hinhrconsultancy@yahoo.com?subject=For%20David%20Akunga">Email</a>
+          <a href="book.html">Book Meeting</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="culture">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">How we work</span>
+      <h2 class="section-title">Small team. <span class="accent">Big ownership.</span></h2>
+      <p class="section-sub">Three of us. No junior hand-offs. The person you meet in the discovery call is the person delivering the work.</p>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-card" data-reveal>
+        <div class="culture-icon">🎯</div>
+        <h4>Senior on every job</h4>
+        <p>No consultant-shuffle. You get direct partner attention from day one to handover.</p>
+      </div>
+      <div class="culture-card" data-reveal data-delay="150">
+        <div class="culture-icon">🔒</div>
+        <h4>Discretion by default</h4>
+        <p>NDAs signed before scoping. Your data, your people, your board matters — locked down.</p>
+      </div>
+      <div class="culture-card" data-reveal data-delay="300">
+        <div class="culture-icon">📈</div>
+        <h4>Outcomes over hours</h4>
+        <p>We measure engagements by whether the numbers moved — not by how many meetings we attended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join">
+  <div class="container">
+    <h2>Want to work with the HINHR team?</h2>
+    <p>We take on a limited number of engagements each quarter to keep quality high. Book a call and let's see if we're a fit.</p>
+    <a href="book.html" class="btn-primary">
+      Book a Call
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html">All Services →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

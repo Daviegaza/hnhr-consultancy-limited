@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Discovery Call — HINHR Consultancy Limited</title>
+<meta name="description" content="Book a free 30-minute discovery call with HINHR Consultancy. Pick service, date and time. Submits via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  .booking { background: var(--cream); padding: 80px 40px 100px; min-height: 90vh; }
+  .booking-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: flex-start; }
+  .booking-side { position: sticky; top: 110px; }
+  .booking-side h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 16px; }
+  .booking-side > p { color: var(--ink-soft); margin-bottom: 32px; font-size: 1.05rem; }
+  .booking-benefits { background: white; padding: 32px; border-radius: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+  .booking-benefits h4 { margin-bottom: 20px; font-size: 1.2rem; }
+  .booking-benefits ul { list-style: none; }
+  .booking-benefits li { padding: 12px 0; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink); border-bottom: 1px solid rgba(26,15,15,0.06); }
+  .booking-benefits li:last-child { border-bottom: none; }
+  .booking-benefits .check { width: 22px; height: 22px; background: linear-gradient(135deg, var(--red), var(--tan)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .quick-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .quick-actions a { padding: 12px 20px; background: white; border-radius: 100px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 8px; transition: transform 0.3s; }
+  .quick-actions a:hover { transform: translateY(-3px); }
+  .quick-actions a.wa { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; }
+  .booking-form-card { background: white; border-radius: 28px; padding: 48px; box-shadow: var(--shadow); }
+  .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid rgba(26,15,15,0.05); }
+  .step-number { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 800; box-shadow: 0 8px 16px rgba(176, 30, 46, 0.3); }
+  .step-title { font-size: 1.3rem; }
+  .service-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 32px; }
+  .service-option { padding: 16px; background: var(--cream); border: 2px solid transparent; border-radius: 14px; cursor: pointer; text-align: center; transition: all 0.3s; font-size: 13px; color: var(--ink); font-weight: 500; }
+  .service-option:hover { border-color: var(--tan); background: white; }
+  .service-option.active { background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); color: white; border-color: var(--red); box-shadow: 0 12px 24px rgba(176, 30, 46, 0.3); transform: translateY(-2px); }
+  .service-option .emoji { display: block; font-size: 22px; margin-bottom: 6px; }
+  .date-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-bottom: 32px; }
+  .date-option { padding: 14px 6px; background: var(--cream); border: 2px solid transparent; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s; }
+  .date-option:hover { border-color: var(--tan); background: white; }
+  .date-option.active { background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); color: white; border-color: var(--red); box-shadow: 0 10px 20px rgba(176, 30, 46, 0.3); }
+  .date-option .day { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+  .date-option .num { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 800; margin: 4px 0; }
+  .date-option .mon { font-size: 11px; text-transform: uppercase; opacity: 0.8; }
+  .time-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 32px; }
+  .time-option { padding: 12px; background: var(--cream); border: 2px solid transparent; border-radius: 12px; text-align: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); transition: all 0.3s; }
+  .time-option:hover { border-color: var(--tan); background: white; }
+  .time-option.active { background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%); color: white; border-color: var(--red); box-shadow: 0 10px 20px rgba(176, 30, 46, 0.3); }
+  .info-form { margin-top: 8px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .summary-bar { background: var(--ink); color: var(--cream); padding: 24px; border-radius: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .summary-item { display: flex; flex-direction: column; font-size: 13px; }
+  .summary-item .lbl { color: var(--tan); text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; margin-bottom: 4px; }
+  .summary-item .val { font-weight: 600; font-size: 14px; }
+  .success-modal { position: fixed; inset: 0; background: rgba(26, 15, 15, 0.85); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px; }
+  .success-modal.open { display: flex; }
+  .success-card { background: white; padding: 60px 40px; border-radius: 32px; text-align: center; max-width: 500px; box-shadow: var(--shadow-lg); animation: pop 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
+  @keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .success-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; color: white; font-size: 40px; box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4); }
+  .success-card h2 { margin-bottom: 12px; font-size: 1.8rem; }
+  .success-card p { color: var(--ink-soft); margin-bottom: 28px; }
+  .success-card .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 968px) {
+    .booking { padding: 40px 20px 60px; }
+    .booking-grid { grid-template-columns: 1fr; gap: 40px; }
+    .booking-side { position: static; }
+    .booking-form-card { padding: 32px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .service-picker { grid-template-columns: repeat(2, 1fr); }
+    .success-card { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Book a Call</span></div>
+    <div class="eyebrow">Free Discovery Call</div>
+    <h1>Book a <em>30-minute</em> discovery call.</h1>
+    <p>Pick a service, a date and a time. We'll confirm on WhatsApp.</p>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="booking-grid">
+    <div class="booking-side">
+      <h2>What happens on the call?</h2>
+      <p>Thirty minutes. Zero sales pitch. We listen, ask questions, and by the end you'll know whether HINHR can help — and roughly what it would cost.</p>
+      <div class="booking-benefits">
+        <h4>What you get</h4>
+        <ul>
+          <li><span class="check">✓</span><span>Free 30-minute video or phone call</span></li>
+          <li><span class="check">✓</span><span>Honest read on whether we're the right fit</span></li>
+          <li><span class="check">✓</span><span>Rough scope, timeline and ballpark price</span></li>
+          <li><span class="check">✓</span><span>Written summary follow-up within 24hrs</span></li>
+          <li><span class="check">✓</span><span>No obligation to proceed</span></li>
+        </ul>
+      </div>
+      <div class="quick-actions">
+        <a href="https://wa.me/254734416433?text=Hello%20HINHR" target="_blank" rel="noopener" class="wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+          WhatsApp Direct
+        </a>
+        <a href="tel:+254720075334">Call Office</a>
+        <a href="mailto:hinhrconsultancy@yahoo.com">Email Instead</a>
+      </div>
+    </div>
+
+    <div class="booking-form-card">
+      <form id="bookingForm" onsubmit="return submitBooking(event)">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div class="step-title">Which service?</div>
+        </div>
+        <div class="service-picker" id="servicePicker">
+          <div class="service-option" data-value="Talent Acquisition"><span class="emoji">🎯</span>Talent Acquisition</div>
+          <div class="service-option" data-value="Training &amp; Development"><span class="emoji">📚</span>Training &amp; Development</div>
+          <div class="service-option" data-value="Benefits &amp; Compensation"><span class="emoji">💰</span>Benefits &amp; Compensation</div>
+          <div class="service-option" data-value="Health &amp; Safety"><span class="emoji">🛡️</span>Health &amp; Safety</div>
+          <div class="service-option" data-value="Legal Compliance"><span class="emoji">⚖️</span>Legal Compliance</div>
+          <div class="service-option" data-value="Organisational Structures"><span class="emoji">🏛️</span>Organisational Design</div>
+          <div class="service-option" data-value="CV Development"><span class="emoji">📄</span>CV Development</div>
+          <div class="service-option" data-value="Financial Management"><span class="emoji">📊</span>Financial Management</div>
+          <div class="service-option" data-value="Mental Health &amp; Wellness"><span class="emoji">🧠</span>Mental Health &amp; Wellness</div>
+          <div class="service-option" data-value="Digital Performance Management"><span class="emoji">📈</span>Digital Performance</div>
+          <div class="service-option" data-value="Responsible AI"><span class="emoji">🤖</span>Responsible AI</div>
+          <div class="service-option" data-value="Preparation for Retirement"><span class="emoji">🌅</span>Retirement Prep</div>
+          <div class="service-option" data-value="Career Development with AI"><span class="emoji">🚀</span>Career + AI</div>
+          <div class="service-option" data-value="Disaster Management"><span class="emoji">🚨</span>Disaster Preparedness</div>
+          <div class="service-option" data-value="Global Multicultural Adaptation"><span class="emoji">🌍</span>Multicultural EQ</div>
+          <div class="service-option" data-value="Executive Coaching"><span class="emoji">💼</span>Executive Coaching</div>
+          <div class="service-option" data-value="Not sure yet"><span class="emoji">🤔</span>Not sure yet</div>
+        </div>
+
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <div class="step-title">Pick a date</div>
+        </div>
+        <div class="date-grid" id="dateGrid"></div>
+
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <div class="step-title">Pick a time (EAT)</div>
+        </div>
+        <div class="time-grid" id="timeGrid">
+          <div class="time-option" data-value="09:00">09:00 AM</div>
+          <div class="time-option" data-value="10:00">10:00 AM</div>
+          <div class="time-option" data-value="11:00">11:00 AM</div>
+          <div class="time-option" data-value="12:00">12:00 PM</div>
+          <div class="time-option" data-value="14:00">02:00 PM</div>
+          <div class="time-option" data-value="15:00">03:00 PM</div>
+          <div class="time-option" data-value="16:00">04:00 PM</div>
+          <div class="time-option" data-value="17:00">05:00 PM</div>
+        </div>
+
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <div class="step-title">Your details</div>
+        </div>
+        <div class="info-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bFirst">First Name</label>
+              <input type="text" id="bFirst" name="First Name" required placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="bLast">Last Name</label>
+              <input type="text" id="bLast" name="Last Name" required placeholder="Kamau">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bOrg">Organisation</label>
+            <input type="text" id="bOrg" name="Organisation" placeholder="ACME Ltd or Ministry name">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bEmail">Email</label>
+              <input type="email" id="bEmail" name="Email" required placeholder="jane@company.co.ke">
+            </div>
+            <div class="form-group">
+              <label for="bPhone">Phone / WhatsApp</label>
+              <input type="tel" id="bPhone" name="Phone" required placeholder="+254 7XX XXX XXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bNotes">Anything specific we should prepare for?</label>
+            <textarea id="bNotes" name="Notes" placeholder="Optional. E.g., we're mid-restructure and need to move fast on X..."></textarea>
+          </div>
+        </div>
+
+        <div class="summary-bar" id="summaryBar" style="display:none;">
+          <div class="summary-item"><span class="lbl">Service</span><span class="val" id="sumService">-</span></div>
+          <div class="summary-item"><span class="lbl">Date</span><span class="val" id="sumDate">-</span></div>
+          <div class="summary-item"><span class="lbl">Time</span><span class="val" id="sumTime">-</span></div>
+        </div>
+
+        <button type="submit" class="form-submit">
+          Confirm Booking via WhatsApp
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="success-modal" id="successModal">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <h2>Booking Sent!</h2>
+    <p>Your booking request has been sent via WhatsApp. We'll confirm within a few hours during office hours.</p>
+    <div class="actions">
+      <a href="index.html" class="btn-secondary">Back to Home</a>
+      <button class="btn-primary" onclick="document.getElementById('successModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html">All Services →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const state = { service: '', date: '', dateLabel: '', time: '', timeLabel: '' };
+  const params = new URLSearchParams(location.search);
+  const svcParam = params.get('service');
+
+  document.querySelectorAll('.service-option').forEach(opt => {
+    if (svcParam && opt.dataset.value === svcParam) {
+      opt.classList.add('active');
+      state.service = svcParam;
+    }
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.service-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      state.service = opt.dataset.value;
+      updateSummary();
+    });
+  });
+
+  const dateGrid = document.getElementById('dateGrid');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let dates = [];
+  let d = new Date();
+  d.setDate(d.getDate() + 1);
+  while (dates.length < 12) {
+    if (d.getDay() !== 0) dates.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  dates.forEach(dt => {
+    const el = document.createElement('div');
+    el.className = 'date-option';
+    el.dataset.value = dt.toISOString().split('T')[0];
+    el.dataset.label = `${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]}`;
+    const day = document.createElement('div');
+    day.className = 'day';
+    day.textContent = days[dt.getDay()];
+    const num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = String(dt.getDate());
+    const mon = document.createElement('div');
+    mon.className = 'mon';
+    mon.textContent = months[dt.getMonth()];
+    el.appendChild(day);
+    el.appendChild(num);
+    el.appendChild(mon);
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.date-option').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      state.date = el.dataset.value;
+      state.dateLabel = el.dataset.label;
+      updateSummary();
+    });
+    dateGrid.appendChild(el);
+  });
+
+  document.querySelectorAll('.time-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.time-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      state.time = opt.dataset.value;
+      state.timeLabel = opt.textContent;
+      updateSummary();
+    });
+  });
+
+  function updateSummary() {
+    const bar = document.getElementById('summaryBar');
+    if (state.service || state.date || state.time) {
+      bar.style.display = 'flex';
+      document.getElementById('sumService').textContent = state.service || '—';
+      document.getElementById('sumDate').textContent = state.dateLabel || '—';
+      document.getElementById('sumTime').textContent = state.timeLabel || '—';
+    }
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    if (!state.service) { alert('Please pick a service.'); return false; }
+    if (!state.date) { alert('Please pick a date.'); return false; }
+    if (!state.time) { alert('Please pick a time.'); return false; }
+    const first = document.getElementById('bFirst').value;
+    const last = document.getElementById('bLast').value;
+    const org = document.getElementById('bOrg').value;
+    const email = document.getElementById('bEmail').value;
+    const phone = document.getElementById('bPhone').value;
+    const notes = document.getElementById('bNotes').value;
+    const msg =
+      `Hello HINHR, I'd like to book a discovery call.\n\n` +
+      `Name: ${first} ${last}\n` +
+      (org ? `Organisation: ${org}\n` : '') +
+      `Email: ${email}\n` +
+      `Phone: ${phone}\n\n` +
+      `Service: ${state.service}\n` +
+      `Preferred date: ${state.dateLabel}\n` +
+      `Preferred time: ${state.timeLabel} EAT\n` +
+      (notes ? `\nNotes: ${notes}\n` : '');
+    const url = `https://wa.me/254734416433?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+    document.getElementById('successModal').classList.add('open');
+    return false;
+  }
+</script>
+</body>
+</html>

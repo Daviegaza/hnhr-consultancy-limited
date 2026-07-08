@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — HINHR Consultancy Limited</title>
+<meta name="description" content="HINHR Consultancy — story, vision, mission, values and the people behind the practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  .story { background: var(--cream); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .story-text h2 { text-align: left; margin-bottom: 24px; font-size: clamp(2rem, 4vw, 3rem); }
+  .story-text .section-eyebrow { text-align: left; }
+  .story-text p { font-size: 1.1rem; color: var(--ink-soft); margin-bottom: 20px; }
+  .story-visual {
+    height: 500px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .story-visual::before {
+    content: '';
+    position: absolute; top: -30%; right: -30%;
+    width: 80%; height: 80%;
+    background: radial-gradient(circle, rgba(200, 153, 104, 0.4) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .story-quote {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px;
+    text-align: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    line-height: 1.4;
+    z-index: 2;
+  }
+
+  /* Vision Mission Values */
+  .vmv { background: white; }
+  .vmv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .vmv-card {
+    background: var(--cream);
+    padding: 40px 32px;
+    border-radius: 24px;
+    border-top: 4px solid var(--red);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .vmv-card:nth-child(2) { border-top-color: var(--tan); }
+  .vmv-card:nth-child(3) { border-top-color: var(--ink); }
+  .vmv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .vmv-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 20px;
+  }
+  .vmv-card:nth-child(2) .vmv-icon { background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%); }
+  .vmv-card:nth-child(3) .vmv-icon { background: linear-gradient(135deg, var(--ink) 0%, #3a2828 100%); }
+  .vmv-card h3 { font-size: 1.5rem; margin-bottom: 16px; }
+  .vmv-card p { color: var(--ink-soft); }
+
+  /* Values list */
+  .values { background: var(--cream-deep); }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .value-item {
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s;
+  }
+  .value-item:hover { transform: translateY(-6px); }
+  .value-badge {
+    width: 50px; height: 50px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--red), var(--tan));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .value-item h4 { font-size: 1.2rem; margin-bottom: 8px; }
+  .value-item p { font-size: 14px; color: var(--ink-soft); }
+
+  /* Timeline */
+  .timeline-section { background: var(--ink); color: var(--cream); position: relative; overflow: hidden; }
+  .timeline-section .section-title { color: var(--cream); }
+  .timeline-section .section-sub { color: rgba(250, 245, 238, 0.7); }
+  .timeline {
+    max-width: 800px;
+    margin: 60px auto 0;
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 12px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--red), var(--tan));
+  }
+  .timeline-item {
+    position: relative;
+    padding: 24px 0 24px 40px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px; top: 32px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--tan);
+    border: 4px solid var(--ink);
+    box-shadow: 0 0 0 3px var(--tan);
+  }
+  .timeline-item .year {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(200, 153, 104, 0.2);
+    color: var(--tan);
+    border-radius: 100px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .timeline-item h4 { font-size: 1.4rem; color: var(--cream); margin-bottom: 8px; }
+  .timeline-item p { color: rgba(250, 245, 238, 0.75); }
+
+  /* Stats */
+  .stats-section { background: white; padding: 80px 40px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .big-stat {
+    padding: 20px;
+  }
+  .big-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--red), var(--tan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .big-stat .lbl {
+    font-size: 14px; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  /* CTA */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: white; padding: 100px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(200, 153, 104, 0.2) 0%, transparent 40%);
+  }
+  .cta-banner h2 {
+    color: white; font-size: clamp(2rem, 4vw, 3rem);
+    max-width: 800px; margin: 0 auto 24px; position: relative;
+  }
+  .cta-banner p {
+    color: rgba(255,255,255,0.85);
+    max-width: 640px; margin: 0 auto 40px; position: relative;
+  }
+  .cta-banner .btn-primary {
+    background: white; color: var(--red); position: relative;
+  }
+  .cta-banner .btn-primary:hover { background: var(--cream); }
+
+  @media (max-width: 968px) {
+    .story-grid { grid-template-columns: 1fr; gap: 40px; }
+    .story-visual { height: 350px; }
+    .story-quote { font-size: 1.3rem; padding: 30px; }
+    .vmv-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .big-stat .num { font-size: 2.5rem; }
+    .cta-banner { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>About</span></div>
+    <div class="eyebrow">About HINHR</div>
+    <h1>An HR partner that <em>actually</em> partners.</h1>
+    <p>End-to-end HR, leadership, coaching and wellness — with Kenyan roots and a regional reach.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text" data-reveal>
+        <span class="section-eyebrow">Our Story</span>
+        <h2>Born from three questions.</h2>
+        <p>Why does HR still feel like paperwork instead of strategy? Why do public and private sector reforms fail at the people layer? And why is East Africa importing HR frameworks that were never designed for it?</p>
+        <p>HINHR Consultancy Ltd was founded to answer all three — as an end-to-end HR, Leadership Development, Coaching and Talent Management consultancy grounded in Kenya's labour law, public service reality and East African cultural context.</p>
+        <p>We oversee the full spectrum: recruitment, hiring, background checks, payroll, benefits, compensation planning, health and safety, and legal compliance. And in a world reshaped by AI, mental health awareness and disaster preparedness, we've expanded to cover the skills that will define the next decade of work.</p>
+      </div>
+      <div class="story-visual" data-reveal>
+        <div class="story-quote">
+          "When you need coaching, HR consultancy or advisory services — HINHR will be there, with tailored solutions to suit your requirements."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VMV -->
+<section class="vmv">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">What Drives Us</span>
+      <h2 class="section-title">Vision, mission, <span class="accent">values.</span></h2>
+    </div>
+    <div class="vmv-grid">
+      <div class="vmv-card" data-reveal>
+        <div class="vmv-icon">🔭</div>
+        <h3>Vision</h3>
+        <p>To be recognised as an impactful, innovative and efficient HR consulting partner across East Africa.</p>
+      </div>
+      <div class="vmv-card" data-reveal data-delay="100">
+        <div class="vmv-icon">🎯</div>
+        <h3>Mission</h3>
+        <p>A professional, enthusiastic and innovative team delivering evolving HR and recruitment solutions that make our clients more productive and profitable.</p>
+      </div>
+      <div class="vmv-card" data-reveal data-delay="200">
+        <div class="vmv-icon">💎</div>
+        <h3>Promise</h3>
+        <p>Tailored solutions to suit your requirements — every engagement, every sector, every time. No templates. No shortcuts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Values</span>
+      <h2 class="section-title">Six things we <span class="accent">refuse to compromise.</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-item" data-reveal>
+        <div class="value-badge">🤝</div>
+        <div>
+          <h4>Partnership Over Vendor</h4>
+          <p>Long-term relationships. We're paid for outcomes, not activity.</p>
+        </div>
+      </div>
+      <div class="value-item" data-reveal data-delay="50">
+        <div class="value-badge">🎯</div>
+        <div>
+          <h4>Tailored, Never Templated</h4>
+          <p>Every proposal is written for your organisation. No copy-paste playbooks.</p>
+        </div>
+      </div>
+      <div class="value-item" data-reveal data-delay="100">
+        <div class="value-badge">⚖️</div>
+        <div>
+          <h4>Legally Sound</h4>
+          <p>An advocate on the team means every recommendation stands up in a labour court.</p>
+        </div>
+      </div>
+      <div class="value-item" data-reveal data-delay="150">
+        <div class="value-badge">🔮</div>
+        <div>
+          <h4>Future-Ready</h4>
+          <p>AI, wellness, disaster preparedness — we prepare you for the workplace of tomorrow.</p>
+        </div>
+      </div>
+      <div class="value-item" data-reveal data-delay="200">
+        <div class="value-badge">🇰🇪</div>
+        <div>
+          <h4>Kenyan Roots, Regional Reach</h4>
+          <p>Deep local context. Scaled across East Africa.</p>
+        </div>
+      </div>
+      <div class="value-item" data-reveal data-delay="250">
+        <div class="value-badge">📈</div>
+        <div>
+          <h4>Measurable Impact</h4>
+          <p>If we can't show you the numbers moving, we haven't done our job.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="big-stat"><div class="num">16+</div><div class="lbl">Service Streams</div></div>
+      <div class="big-stat"><div class="num">3</div><div class="lbl">Core Disciplines</div></div>
+      <div class="big-stat"><div class="num">2</div><div class="lbl">Sectors Served</div></div>
+      <div class="big-stat"><div class="num">100%</div><div class="lbl">Tailored Solutions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Our Journey</span>
+      <h2 class="section-title">Where we've been. <span class="accent">Where we're going.</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item" data-reveal>
+        <span class="year">FOUNDING</span>
+        <h4>HINHR Consultancy Limited established</h4>
+        <p>A three-discipline consultancy founded to redefine HR in Kenya — combining HR strategy, employment law and technology under one roof.</p>
+      </div>
+      <div class="timeline-item" data-reveal data-delay="150">
+        <span class="year">EXPANSION</span>
+        <h4>Public sector focus added</h4>
+        <p>Digital performance management, SMART target frameworks and responsible AI adoption for ministries, counties and parastatals.</p>
+      </div>
+      <div class="timeline-item" data-reveal data-delay="300">
+        <span class="year">TODAY</span>
+        <h4>16 service streams across two sectors</h4>
+        <p>Classical HR meets next-decade skills — mental health, disaster preparedness, career evolution with AI, multicultural EQ.</p>
+      </div>
+      <div class="timeline-item" data-reveal data-delay="450">
+        <span class="year">NEXT</span>
+        <h4>Regional East African expansion</h4>
+        <p>Scaling the model across the region — public and private sector partners who need HR that works in context, not in translation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Work with us.</h2>
+    <p>Discovery calls are free. Proposals are tailored. Outcomes are measured. Start where it hurts.</p>
+    <a href="book.html" class="btn-primary">
+      Book a Discovery Call
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya. Serving public and private sector across East Africa.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health & Wellness</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html#retirement">Retirement Prep</a></li>
+        <li><a href="services.html">All Services →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+        <li><a href="book.html">Book a Call →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="https://wa.me/254734416433" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+      </a>
+      <a href="mailto:hinhrconsultancy@yahoo.com" aria-label="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+      <a href="tel:+254720075334" aria-label="Phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Big stat counters
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('.big-stat .num').forEach(el => {
+    const raw = el.textContent;
+    const match = raw.match(/\d+/);
+    if (match) {
+      const target = parseInt(match[0]);
+      const suffix = raw.replace(match[0], '');
+      const obj = { val: 0 };
+      ScrollTrigger.create({
+        trigger: el, start: 'top 85%',
+        onEnter: () => gsap.to(obj, {
+          val: target, duration: 2, ease: 'power2.out',
+          onUpdate: () => { el.textContent = Math.floor(obj.val) + suffix; }
+        })
+      });
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insights — HINHR Consultancy Limited</title>
+<meta name="description" content="HINHR insights on AI in public service, mental health at work, retirement planning, disaster preparedness, and modern HR practice in East Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  .insights-hub { background: var(--cream); padding: 60px 40px 100px; }
+  .featured-post {
+    max-width: 1280px;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background: white;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s;
+  }
+  .featured-post:hover { transform: translateY(-6px); }
+  .featured-visual {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    position: relative;
+    min-height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px;
+  }
+  .featured-visual::before {
+    content: '';
+    position: absolute; inset: -20%;
+    background: radial-gradient(circle at 30% 30%, rgba(200, 153, 104, 0.4) 0%, transparent 50%);
+  }
+  .featured-emoji { font-size: 160px; position: relative; }
+  .featured-content { padding: 60px; }
+  .featured-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(176, 30, 46, 0.1);
+    color: var(--red);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .featured-content h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    margin-bottom: 16px;
+  }
+  .featured-content p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+  }
+  .post-meta {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .post-author-mini {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--tan));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* Categories */
+  .categories-strip {
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cat-chip {
+    padding: 10px 20px;
+    border-radius: 100px;
+    background: white;
+    border: 2px solid rgba(26,15,15,0.08);
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .cat-chip:hover { border-color: var(--red); color: var(--red); }
+  .cat-chip.active {
+    background: var(--red); color: white; border-color: var(--red);
+    box-shadow: 0 8px 20px rgba(176, 30, 46, 0.3);
+  }
+
+  /* Posts grid */
+  .posts-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .post-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s, box-shadow 0.4s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .post-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .post-visual {
+    height: 200px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-card:nth-child(2n) .post-visual { background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%); }
+  .post-card:nth-child(3n) .post-visual { background: linear-gradient(135deg, var(--ink) 0%, var(--red-deep) 100%); }
+  .post-visual::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 55%);
+  }
+  .post-body { padding: 28px; }
+  .post-body .cat {
+    font-size: 11px; font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .post-card:nth-child(2n) .post-body .cat { color: #7a5c34; }
+  .post-body h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .post-body p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .post-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .read-more {
+    color: var(--red);
+    font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* Newsletter */
+  .newsletter {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(200, 153, 104, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+  .newsletter-inner {
+    max-width: 800px; margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .newsletter h2 { color: var(--cream); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+  .newsletter p { color: rgba(250, 245, 238, 0.7); max-width: 500px; margin: 0 auto 32px; }
+  .newsletter-form {
+    display: flex;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .newsletter-form input {
+    flex: 1;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    border: 2px solid rgba(200, 153, 104, 0.3);
+  }
+  .newsletter-form input::placeholder { color: rgba(250, 245, 238, 0.5); }
+  .newsletter-form input:focus { outline: none; border-color: var(--tan); background: rgba(255,255,255,0.12); }
+  .newsletter-form button {
+    padding: 16px 28px;
+    border: none;
+    background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%);
+    color: white;
+    border-radius: 100px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 12px 30px rgba(200, 153, 104, 0.3);
+  }
+  .newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(200, 153, 104, 0.45); }
+
+  @media (max-width: 968px) {
+    .insights-hub { padding: 40px 20px 60px; }
+    .featured-post { grid-template-columns: 1fr; }
+    .featured-visual { min-height: 250px; padding: 30px; }
+    .featured-emoji { font-size: 100px; }
+    .featured-content { padding: 32px; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .newsletter { padding: 60px 20px; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form input, .newsletter-form button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Insights</span></div>
+    <div class="eyebrow">HINHR Insights</div>
+    <h1>Ideas from the <em>front line</em> of work.</h1>
+    <p>Practical takes on AI in public service, mental health at work, retirement planning, and the labour law that keeps changing.</p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="insights-hub">
+
+  <div class="categories-strip">
+    <button class="cat-chip active" data-cat="all">All</button>
+    <button class="cat-chip" data-cat="ai">Responsible AI</button>
+    <button class="cat-chip" data-cat="wellness">Wellness</button>
+    <button class="cat-chip" data-cat="public">Public Sector</button>
+    <button class="cat-chip" data-cat="career">Career</button>
+    <button class="cat-chip" data-cat="legal">Legal</button>
+  </div>
+
+  <!-- Featured post -->
+  <a href="#" class="featured-post" onclick="showComingSoon(event)">
+    <div class="featured-visual">
+      <div class="featured-emoji">🤖</div>
+    </div>
+    <div class="featured-content">
+      <span class="featured-tag">Featured · Responsible AI</span>
+      <h2>Adopting AI in Kenya's public service — without losing accountability.</h2>
+      <p>A practical framework for ministries and county governments looking to use AI responsibly: what to trial, what to govern, and what to leave to humans. Guardrails, not gatekeeping.</p>
+      <div class="post-meta">
+        <div class="post-author-mini">DA</div>
+        <div>David Akunga · <span>8 min read</span></div>
+      </div>
+      <span class="read-more">Read the full article →</span>
+    </div>
+  </a>
+
+  <!-- Posts -->
+  <div class="posts-grid" id="postsGrid">
+
+    <a href="#" class="post-card" data-cat="wellness" onclick="showComingSoon(event)">
+      <div class="post-visual">🧠</div>
+      <div class="post-body">
+        <span class="cat">Wellness</span>
+        <h3>Building an EAP that employees actually use</h3>
+        <p>Employee Assistance Programmes fail when nobody trusts the confidentiality. Here's the design pattern that fixes it.</p>
+        <div class="post-footer">
+          <span>Stellah Kemunto · 6 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="public" onclick="showComingSoon(event)">
+      <div class="post-visual">🎯</div>
+      <div class="post-body">
+        <span class="cat">Public Sector</span>
+        <h3>SMART targets in the public service — beyond the checklist</h3>
+        <p>Most SMART frameworks in public service become paperwork rituals. Here's how to make them mean something.</p>
+        <div class="post-footer">
+          <span>Stellah Kemunto · 7 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="career" onclick="showComingSoon(event)">
+      <div class="post-visual">🚀</div>
+      <div class="post-body">
+        <span class="cat">Career</span>
+        <h3>Career evolution in the AI era: augment, don't displace</h3>
+        <p>Three questions to ask about every role in your organisation as AI capability grows — with reskilling maps that work.</p>
+        <div class="post-footer">
+          <span>David Akunga · 9 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="wellness" onclick="showComingSoon(event)">
+      <div class="post-visual">🌅</div>
+      <div class="post-body">
+        <span class="cat">Wellness</span>
+        <h3>Preparing officers for retirement — earlier than you think</h3>
+        <p>Why the last six months isn't enough. A 24-month pre-retirement runway that respects the transition.</p>
+        <div class="post-footer">
+          <span>Stellah Kemunto · 5 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="legal" onclick="showComingSoon(event)">
+      <div class="post-visual">⚖️</div>
+      <div class="post-body">
+        <span class="cat">Legal</span>
+        <h3>Employment Act updates — what changed and what to do about it</h3>
+        <p>A plain-language read of the recent Employment Act amendments and the handbook clauses you need to update.</p>
+        <div class="post-footer">
+          <span>Zablon Onsembe · 10 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="public" onclick="showComingSoon(event)">
+      <div class="post-visual">🚨</div>
+      <div class="post-body">
+        <span class="cat">Public Sector</span>
+        <h3>Disaster preparedness as an HR function</h3>
+        <p>Why business continuity keeps failing at the people layer — and the workforce readiness plan that fixes it.</p>
+        <div class="post-footer">
+          <span>Stellah Kemunto · 8 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="ai" onclick="showComingSoon(event)">
+      <div class="post-visual">🛡️</div>
+      <div class="post-body">
+        <span class="cat">Responsible AI</span>
+        <h3>Kenya's Data Protection Act meets generative AI</h3>
+        <p>A practical guide for HR teams starting to use AI tools with employee data. What's allowed, what isn't, and what to write down.</p>
+        <div class="post-footer">
+          <span>David Akunga · 11 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="#" class="post-card" data-cat="career" onclick="showComingSoon(event)">
+      <div class="post-visual">🌍</div>
+      <div class="post-body">
+        <span class="cat">Career</span>
+        <h3>Multicultural EQ: the invisible skill your best hires need</h3>
+        <p>Emotional intelligence across cultures — the differentiator most East African employers still miss when hiring for regional roles.</p>
+        <div class="post-footer">
+          <span>Stellah Kemunto · 6 min</span>
+          <span class="read-more">Read →</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>One idea. Once a month.</h2>
+    <p>The HINHR newsletter — practical HR ideas from Kenya's public and private sector. No spam. No sales sequences.</p>
+    <form class="newsletter-form" onsubmit="return submitToWhatsApp(event, '254734416433')">
+      <input type="email" name="Newsletter Signup" placeholder="you@company.co.ke" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html">All Services →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Category filter
+  document.querySelectorAll('.cat-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      document.querySelectorAll('.post-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Coming soon toast for placeholder posts
+  function showComingSoon(e) {
+    e.preventDefault();
+    const t = document.createElement('div');
+    t.textContent = 'Full article coming soon — subscribe to be notified.';
+    t.style.cssText = `
+      position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--cream);
+      padding: 14px 24px; border-radius: 100px;
+      font-size: 14px; z-index: 200;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    `;
+    document.body.appendChild(t);
+    setTimeout(() => {
+      t.style.transition = 'opacity 0.3s';
+      t.style.opacity = '0';
+      setTimeout(() => t.remove(), 300);
+    }, 2500);
+  }
+
+  // Post card reveals
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.set('.post-card', { y: 40, opacity: 0 });
+  gsap.utils.toArray('.post-card').forEach((el, i) => {
+    gsap.to(el, {
+      y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' },
+      delay: (i % 3) * 0.1
+    });
+  });
+</script>
+</body>
+</html>

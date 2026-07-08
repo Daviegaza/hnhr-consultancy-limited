@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — HINHR Consultancy Limited</title>
+<meta name="description" content="16 HR service streams — from talent acquisition to responsible AI, mental health, disaster preparedness and pre-retirement planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  /* Filter chips */
+  .filter-bar {
+    background: var(--cream);
+    padding: 40px 40px 20px;
+    position: sticky;
+    top: 75px;
+    z-index: 50;
+    border-bottom: 1px solid rgba(26,15,15,0.05);
+  }
+  .filter-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .chip {
+    padding: 10px 20px;
+    border-radius: 100px;
+    background: white;
+    border: 2px solid rgba(26,15,15,0.08);
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .chip:hover { border-color: var(--red); color: var(--red); }
+  .chip.active {
+    background: var(--red); color: white; border-color: var(--red);
+    box-shadow: 0 8px 20px rgba(176, 30, 46, 0.3);
+  }
+
+  /* Services grid */
+  .services-catalog { padding: 60px 40px 100px; background: var(--cream); }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .svc-card {
+    background: white;
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s, box-shadow 0.4s;
+    scroll-margin-top: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .svc-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .svc-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(176, 30, 46, 0.04) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .svc-card:hover::after { opacity: 1; }
+  .svc-icon {
+    width: 68px; height: 68px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 25px rgba(176, 30, 46, 0.4);
+  }
+  .svc-card.tan .svc-icon { background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%); box-shadow: 0 12px 25px rgba(200, 153, 104, 0.4); }
+  .svc-card.ink .svc-icon { background: linear-gradient(135deg, var(--ink) 0%, #3a2828 100%); box-shadow: 0 12px 25px rgba(0,0,0,0.3); }
+  .svc-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .svc-card p { color: var(--ink-soft); margin-bottom: 20px; font-size: 15px; }
+  .svc-features {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .svc-features li {
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .svc-features li::before {
+    content: '✓';
+    color: var(--red);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .svc-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+  .svc-cta:hover { border-color: var(--red); }
+  .svc-tag {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--red);
+    color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .svc-sectors {
+    display: flex; gap: 6px;
+    margin-top: 4px; margin-bottom: 16px;
+  }
+  .svc-sector-tag {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .svc-sector-tag.public { background: rgba(26, 15, 15, 0.1); color: var(--ink); }
+  .svc-sector-tag.private { background: rgba(200, 153, 104, 0.2); color: #7a5c34; }
+
+  /* Engagement process */
+  .process { background: white; padding: 100px 40px; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 1280px;
+    margin-left: auto; margin-right: auto;
+    position: relative;
+  }
+  .process-step {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--cream);
+    border-radius: 20px;
+    transition: transform 0.4s;
+  }
+  .process-step:hover { transform: translateY(-6px); }
+  .process-num {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 20px rgba(176, 30, 46, 0.3);
+  }
+  .process-step:nth-child(even) .process-num {
+    background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%);
+    box-shadow: 0 10px 20px rgba(200, 153, 104, 0.3);
+  }
+  .process-step h4 { font-size: 1.1rem; margin-bottom: 10px; }
+  .process-step p { font-size: 13px; color: var(--ink-soft); }
+
+  /* FAQ */
+  .faq { background: var(--cream-deep); padding: 100px 40px; }
+  .faq-list { max-width: 800px; margin: 60px auto 0; }
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    padding: 24px 28px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color 0.3s;
+  }
+  .faq-question:hover { color: var(--red); }
+  .faq-question .icon {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(176, 30, 46, 0.1);
+    color: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: transform 0.3s, background 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-question .icon {
+    transform: rotate(45deg);
+    background: var(--red);
+    color: white;
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 28px;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 400px;
+    padding: 0 28px 24px;
+  }
+  .faq-answer p { color: var(--ink-soft); font-size: 15px; }
+
+  /* CTA */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: white; padding: 100px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(200, 153, 104, 0.2) 0%, transparent 40%);
+  }
+  .cta-banner h2 {
+    color: white; font-size: clamp(2rem, 4vw, 3rem);
+    max-width: 800px; margin: 0 auto 24px; position: relative;
+  }
+  .cta-banner p {
+    color: rgba(255,255,255,0.85);
+    max-width: 640px; margin: 0 auto 40px; position: relative;
+  }
+  .cta-inline-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .cta-inline-row .btn-primary { background: white; color: var(--red); }
+  .cta-inline-row .btn-primary:hover { background: var(--cream); }
+  .cta-inline-row .btn-secondary { border-color: white; color: white; }
+  .cta-inline-row .btn-secondary:hover { background: white; color: var(--red); }
+
+  @media (max-width: 968px) {
+    .filter-bar { padding: 20px; top: 65px; }
+    .services-catalog { padding: 40px 20px 60px; }
+    .catalog-grid { grid-template-columns: 1fr; }
+    .process { padding: 60px 20px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .faq { padding: 60px 20px; }
+    .cta-banner { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Services</span></div>
+    <div class="eyebrow">Our Services</div>
+    <h1>Sixteen services. <em>One partner.</em></h1>
+    <p>From classical HR to next-decade skills — AI literacy, mental health, disaster preparedness, cross-cultural adaptability.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="chip active" data-filter="all">All Services</button>
+    <button class="chip" data-filter="core">Core HR</button>
+    <button class="chip" data-filter="new">New Streams</button>
+    <button class="chip" data-filter="public">Public Sector</button>
+    <button class="chip" data-filter="private">Private Sector</button>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<section class="services-catalog">
+  <div class="catalog-grid" id="catalogGrid">
+
+    <div class="svc-card" id="talent-acquisition" data-cats="core private public">
+      <div class="svc-icon">🎯</div>
+      <h3>Talent Acquisition</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>End-to-end recruitment — from role definition to signed offer. Sourcing across proprietary databases, LinkedIn and industry job boards.</p>
+      <ul class="svc-features">
+        <li>Advertising, screening, interviews</li>
+        <li>Background & reference checks</li>
+        <li>Compensation recommendations</li>
+        <li>Executive search</li>
+      </ul>
+      <a href="book.html?service=Talent%20Acquisition" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card tan" id="training" data-cats="core private public">
+      <div class="svc-icon">📚</div>
+      <h3>Training & Development</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>On-site, job-specific training and workshops in communication, time management, customer service and leadership. Succession-plan design included.</p>
+      <ul class="svc-features">
+        <li>Seminars and workshops</li>
+        <li>Leadership skills programmes</li>
+        <li>Succession planning</li>
+        <li>Customer service excellence</li>
+      </ul>
+      <a href="book.html?service=Training%20%26%20Development" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="benefits" data-cats="core private">
+      <div class="svc-icon">💰</div>
+      <h3>Benefits & Compensation</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Total rewards design — base pay, benefits, commissions, perks, awards and morale initiatives. Payroll services and industry pay-scale review.</p>
+      <ul class="svc-features">
+        <li>Pay scale benchmarking</li>
+        <li>Employee vs outsourced analysis</li>
+        <li>Payroll administration</li>
+        <li>Rewards programmes</li>
+      </ul>
+      <a href="book.html?service=Benefits%20%26%20Compensation" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card tan" id="health-safety" data-cats="core private public">
+      <div class="svc-icon">🛡️</div>
+      <h3>Health & Safety Services</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>OSH compliance, workplace security, wellness programmes and workers' compensation claim review to identify safety and health issues.</p>
+      <ul class="svc-features">
+        <li>OSH regulation compliance</li>
+        <li>Workplace security</li>
+        <li>Wellness programmes</li>
+        <li>Compensation claim review</li>
+      </ul>
+      <a href="book.html?service=Health%20%26%20Safety" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card ink" id="legal" data-cats="core private public">
+      <div class="svc-icon">⚖️</div>
+      <h3>Legal Compliance</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Kenya Employment Act, Labour Relations Act, OSH Act — with employee handbooks, policies and enforceable procedures.</p>
+      <ul class="svc-features">
+        <li>Employee handbooks</li>
+        <li>Policies & procedures</li>
+        <li>Labour law compliance audits</li>
+        <li>Disciplinary framework design</li>
+      </ul>
+      <a href="book.html?service=Legal%20Compliance" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="org-structure" data-cats="core private public">
+      <div class="svc-icon">🏛️</div>
+      <h3>Organisational Structures</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Optimal establishments and lean structures — ensuring only key personnel are employed and the organisation realises higher profits.</p>
+      <ul class="svc-features">
+        <li>Establishment design</li>
+        <li>Job evaluation & grading</li>
+        <li>Span-of-control review</li>
+        <li>Restructuring support</li>
+      </ul>
+      <a href="book.html?service=Organisational%20Structures" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card tan" id="cv" data-cats="core private">
+      <div class="svc-icon">📄</div>
+      <h3>CV Development</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Job-seeker CV design — professional, targeted, ATS-friendly and placement-ready. LinkedIn profile optimisation included.</p>
+      <ul class="svc-features">
+        <li>Professional CV writing</li>
+        <li>LinkedIn profile design</li>
+        <li>Cover letter drafting</li>
+        <li>Interview coaching</li>
+      </ul>
+      <a href="book.html?service=CV%20Development" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="finance" data-cats="core private public">
+      <div class="svc-icon">📊</div>
+      <h3>Financial Management</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Financial discipline advisory that keeps HR budgets working harder — payroll cost optimisation, cost-per-hire tracking and workforce planning.</p>
+      <ul class="svc-features">
+        <li>Payroll cost optimisation</li>
+        <li>Cost-per-hire analytics</li>
+        <li>Workforce planning</li>
+        <li>Budget advisory</li>
+      </ul>
+      <a href="book.html?service=Financial%20Management" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <!-- NEW STREAMS -->
+
+    <div class="svc-card tan" id="mental-health" data-cats="new private public">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🧠</div>
+      <h3>Mental Health & Wellness</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Employee Assistance Programmes, mental health first aid, burnout prevention and organisational wellness strategies for the modern workforce.</p>
+      <ul class="svc-features">
+        <li>EAP design & rollout</li>
+        <li>Mental health first aid training</li>
+        <li>Burnout prevention frameworks</li>
+        <li>Wellness culture design</li>
+      </ul>
+      <a href="book.html?service=Mental%20Health%20%26%20Wellness" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="digital-performance" data-cats="new public">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">📈</div>
+      <h3>Digital Performance Management</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+      </div>
+      <p>Public-service performance systems with SMART targets, digital tracking, real-time dashboards and outcome-based scorecards.</p>
+      <ul class="svc-features">
+        <li>SMART target design</li>
+        <li>Digital performance platforms</li>
+        <li>Public officer scorecards</li>
+        <li>Manager training</li>
+      </ul>
+      <a href="book.html?service=Digital%20Performance%20Management" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card ink" id="responsible-ai" data-cats="new public private">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🤖</div>
+      <h3>Responsible AI in Public Service</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Frameworks, policies and training on ethical AI use in public service and corporates — accountability, transparency, human oversight, data protection.</p>
+      <ul class="svc-features">
+        <li>AI policy design</li>
+        <li>Ethics training for officers</li>
+        <li>Governance frameworks</li>
+        <li>Data protection alignment</li>
+      </ul>
+      <a href="book.html?service=Responsible%20AI" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card tan" id="retirement" data-cats="new public private">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🌅</div>
+      <h3>Preparation for Retirement</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Structured pre-retirement coaching — financial planning, psychological transition, second-career design and lifestyle preparation.</p>
+      <ul class="svc-features">
+        <li>Financial transition planning</li>
+        <li>Second-career design</li>
+        <li>Psychological preparation</li>
+        <li>Group workshops or 1:1</li>
+      </ul>
+      <a href="book.html?service=Preparation%20for%20Retirement" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="career-ai" data-cats="new private public">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🚀</div>
+      <h3>Career Development with AI</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Career pathways redesigned for the AI era — reskilling, augmentation, and evolution rather than displacement. For teams and individuals.</p>
+      <ul class="svc-features">
+        <li>AI-skills gap assessment</li>
+        <li>Reskilling roadmaps</li>
+        <li>Individual career coaching</li>
+        <li>Team upskilling programmes</li>
+      </ul>
+      <a href="book.html?service=Career%20Development%20with%20AI" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card tan" id="disaster" data-cats="new public private">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🚨</div>
+      <h3>Disaster Management & Preparedness</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Business continuity, crisis response and workforce disaster preparedness training. Because resilience is now an HR responsibility.</p>
+      <ul class="svc-features">
+        <li>Business continuity plans</li>
+        <li>Crisis response protocols</li>
+        <li>Emergency communication</li>
+        <li>Team preparedness drills</li>
+      </ul>
+      <a href="book.html?service=Disaster%20Management" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card ink" id="global-mindset" data-cats="new private public">
+      <span class="svc-tag">New</span>
+      <div class="svc-icon">🌍</div>
+      <h3>Global Multicultural Adaptation</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>Cross-cultural competency, social and emotional intelligence training for teams operating across borders and cultures.</p>
+      <ul class="svc-features">
+        <li>Social & emotional intelligence</li>
+        <li>Cross-cultural training</li>
+        <li>Global team collaboration</li>
+        <li>Expat readiness programmes</li>
+      </ul>
+      <a href="book.html?service=Global%20Multicultural%20Adaptation" class="svc-cta">Discuss this service →</a>
+    </div>
+
+    <div class="svc-card" id="coaching" data-cats="core private public">
+      <div class="svc-icon">💼</div>
+      <h3>Executive Coaching & Advisory</h3>
+      <div class="svc-sectors">
+        <span class="svc-sector-tag public">Public</span>
+        <span class="svc-sector-tag private">Private</span>
+      </div>
+      <p>One-on-one executive coaching and organisational advisory tailored to leadership challenges. From new-role transitions to boardroom decisions.</p>
+      <ul class="svc-features">
+        <li>Executive 1:1 coaching</li>
+        <li>Leadership development plans</li>
+        <li>Boardroom advisory</li>
+        <li>New-role transition support</li>
+      </ul>
+      <a href="book.html?service=Executive%20Coaching" class="svc-cta">Discuss this service →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Engagement Process</span>
+      <h2 class="section-title">Four steps. <span class="accent">Zero fluff.</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step" data-reveal>
+        <div class="process-num">1</div>
+        <h4>Discovery Call</h4>
+        <p>Free 30-minute call. We listen to your challenge.</p>
+      </div>
+      <div class="process-step" data-reveal data-delay="100">
+        <div class="process-num">2</div>
+        <h4>Rapid Diagnosis</h4>
+        <p>Data, interviews, workshops — root cause not symptoms.</p>
+      </div>
+      <div class="process-step" data-reveal data-delay="200">
+        <div class="process-num">3</div>
+        <h4>Tailored Proposal</h4>
+        <p>Deliverables, timelines, pricing. Nothing generic.</p>
+      </div>
+      <div class="process-step" data-reveal data-delay="300">
+        <div class="process-num">4</div>
+        <h4>Delivery & Handover</h4>
+        <p>We stay until the solution sticks with your team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Common Questions</span>
+      <h2 class="section-title">Answers before <span class="accent">you ask.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">How do you price engagements?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Pricing depends on scope. Some engagements are fixed-fee (e.g. handbook, policy suite). Others are day-rate (advisory) or retainer (ongoing HR partner). We quote after the discovery call — no surprise invoices.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you work with small businesses or only large organisations?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Both. We scope our engagements to fit — a 10-person SME might need a lean handbook and payroll setup, while a county government needs a full performance-management overhaul. Same rigour, different scale.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can you deliver training in Kiswahili?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Yes. Our training can be delivered in English, Kiswahili or bilingually depending on the audience. Public-service programmes in particular often benefit from bilingual delivery.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you offer virtual/remote engagements?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Yes. Coaching, advisory and many training programmes can be delivered virtually. Site-specific work (safety audits, workshops) usually needs an in-person component.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How long does a typical engagement last?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Anywhere from a two-week diagnostic sprint to a 12-month transformation. We prefer engagements with clear milestones so you can decide at each stage whether to continue.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is our data safe with you?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Yes. We sign NDAs before every engagement, comply with Kenya's Data Protection Act, and store client data on secure infrastructure. Legal and technical controls both apply.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Not sure which service fits?</h2>
+    <p>Book a free discovery call. Fifteen minutes to figure out what you actually need.</p>
+    <div class="cta-inline-row">
+      <a href="book.html" class="btn-primary">Book Discovery Call</a>
+      <a href="https://wa.me/254734416433?text=Hello%20HINHR%2C%20I%27d%20like%20to%20discuss%20services." class="btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health & Wellness</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html#retirement">Retirement Prep</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+        <li><a href="book.html">Book a Call →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Filter chips
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      document.querySelectorAll('.svc-card').forEach(card => {
+        const cats = (card.dataset.cats || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          card.style.display = '';
+          gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    });
+  });
+
+  // Card entrance
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.set('.svc-card', { y: 40, opacity: 0 });
+  gsap.utils.toArray('.svc-card').forEach((el, i) => {
+    gsap.to(el, {
+      y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' },
+      delay: (i % 3) * 0.1
+    });
+  });
+</script>
+</body>
+</html>

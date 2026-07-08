@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — HINHR Consultancy Limited</title>
+<meta name="description" content="Contact HINHR Consultancy Limited via WhatsApp, phone, email or web form. Based in Nairobi, Kenya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  .contact-main { background: var(--cream); padding: 80px 40px 100px; }
+  .contact-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+  }
+  .contact-info-side h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 16px;
+  }
+  .contact-info-side > p {
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+  }
+  .contact-methods { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+  .contact-method {
+    background: white;
+    padding: 22px 24px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex; align-items: center; gap: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-method:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+  .method-icon {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .contact-method.whatsapp .method-icon { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
+  .contact-method.email .method-icon { background: linear-gradient(135deg, var(--tan) 0%, #a67c4a 100%); }
+  .contact-method.location .method-icon { background: linear-gradient(135deg, var(--ink) 0%, #3a2828 100%); }
+  .method-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .method-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .hours-card {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--red-deep) 100%);
+    color: white;
+    padding: 28px;
+    border-radius: 20px;
+  }
+  .hours-card h4 { color: white; margin-bottom: 16px; font-size: 1.2rem; }
+  .hours-list { list-style: none; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    font-size: 14px;
+  }
+  .hours-list li:last-child { border-bottom: none; }
+
+  /* Form side */
+  .contact-form-card {
+    background: white;
+    padding: 48px;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+  }
+  .contact-form-card h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .contact-form-card > p {
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Map placeholder */
+  .map-section {
+    background: white;
+    padding: 100px 40px;
+  }
+  .map-card {
+    max-width: 1280px;
+    margin: 60px auto 0;
+    background: linear-gradient(135deg, #F1E9DB 0%, var(--cream) 100%);
+    border-radius: 32px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .map-visual {
+    height: 400px;
+    background: linear-gradient(135deg, var(--ink) 0%, var(--red-deep) 100%);
+    border-radius: 24px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    overflow: hidden;
+  }
+  .map-visual::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background: radial-gradient(circle at center, rgba(200, 153, 104, 0.2) 0%, transparent 55%);
+    animation: rotate 25s linear infinite;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .map-pin {
+    font-size: 80px;
+    position: relative;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .map-text h3 { font-size: 2rem; margin-bottom: 16px; }
+  .map-text p { color: var(--ink-soft); margin-bottom: 20px; font-size: 1.05rem; }
+  .map-text .btn-primary { margin-top: 8px; }
+
+  /* FAQ mini */
+  .faq-mini { background: var(--cream-deep); padding: 100px 40px; }
+  .faq-list { max-width: 800px; margin: 60px auto 0; }
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-question:hover { color: var(--red); }
+  .faq-question .icon {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(176, 30, 46, 0.1);
+    color: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: transform 0.3s, background 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-question .icon {
+    transform: rotate(45deg);
+    background: var(--red);
+    color: white;
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 24px;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 0 24px 20px;
+  }
+  .faq-answer p { color: var(--ink-soft); font-size: 14px; }
+
+  @media (max-width: 968px) {
+    .contact-main { padding: 40px 20px 60px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-form-card { padding: 32px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .map-section { padding: 60px 20px; }
+    .map-card { padding: 32px; grid-template-columns: 1fr; gap: 32px; }
+    .map-visual { height: 300px; }
+    .faq-mini { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">H</div>
+    <div><span class="logo-text">HIN<span>HR</span></span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="insights.html">Insights</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Contact</span></div>
+    <div class="eyebrow">Get in Touch</div>
+    <h1>Let's talk about your <em>people problem.</em></h1>
+    <p>Reach out on WhatsApp for the fastest reply, or send a message and we'll be back within one business day.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-main">
+  <div class="contact-grid">
+
+    <div class="contact-info-side" data-reveal>
+      <h2>Reach us any way <span style="color:var(--red);font-style:italic">that works.</span></h2>
+      <p>WhatsApp is fastest. Email is fine. Phone works too. Pick your platform.</p>
+
+      <div class="contact-methods">
+        <a href="https://wa.me/254734416433?text=Hello%20HINHR" target="_blank" rel="noopener" class="contact-method whatsapp">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.251.617 4.363 1.69 6.169l-1.741 6.303 6.446-1.657c1.716.917 3.671 1.441 5.749 1.441 6.627 0 12-5.373 12-12s-5.373-12-12.144-12z"/></svg>
+          </div>
+          <div>
+            <div class="method-label">WhatsApp · Fastest</div>
+            <div class="method-value">+254 734 416 433</div>
+          </div>
+        </a>
+
+        <a href="tel:+254720075334" class="contact-method">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="method-label">Office Phone</div>
+            <div class="method-value">+254 720 075 334</div>
+          </div>
+        </a>
+
+        <a href="mailto:hinhrconsultancy@yahoo.com" class="contact-method email">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="method-label">Email</div>
+            <div class="method-value">hinhrconsultancy@yahoo.com</div>
+          </div>
+        </a>
+
+        <div class="contact-method location">
+          <div class="method-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="method-label">Head Office</div>
+            <div class="method-value">Nairobi, Kenya</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-card">
+        <h4>Office Hours</h4>
+        <ul class="hours-list">
+          <li><span>Monday – Friday</span><span>8:00 – 17:00 EAT</span></li>
+          <li><span>Saturday</span><span>9:00 – 13:00 EAT</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+          <li><span>WhatsApp Replies</span><span>Same day</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact-form-card" data-reveal>
+      <h3>Send a message</h3>
+      <p>Reply within 1 business day. Submitting opens WhatsApp with your message pre-filled.</p>
+      <form onsubmit="return submitToWhatsApp(event, '254734416433')">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="First Name" required placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="Last Name" required placeholder="Kamau">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="org">Organisation</label>
+          <input type="text" id="org" name="Organisation" placeholder="ACME Ltd or Ministry name">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="Email" required placeholder="jane@company.co.ke">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="Phone" placeholder="+254 7XX XXX XXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Interested In</label>
+          <select id="service" name="Interested In">
+            <option>Talent Acquisition</option>
+            <option>Training & Development</option>
+            <option>Benefits & Compensation</option>
+            <option>Health & Safety Services</option>
+            <option>Legal Compliance</option>
+            <option>Organisational Structures</option>
+            <option>Mental Health & Wellness</option>
+            <option>Digital Performance Management</option>
+            <option>Responsible AI in Public Service</option>
+            <option>Preparation for Retirement</option>
+            <option>Career Development with AI</option>
+            <option>Disaster Management & Preparedness</option>
+            <option>Global Multicultural Adaptation</option>
+            <option>Executive Coaching</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">How Can We Help?</label>
+          <textarea id="message" name="Message" required placeholder="Tell us about your organisation and challenge..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">
+          Send Message via WhatsApp
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Find Us</span>
+      <h2 class="section-title">Based in <span class="accent">Nairobi.</span></h2>
+      <p class="section-sub">Serving Kenya and East Africa. Willing to travel for delivery, workshops and long engagements.</p>
+    </div>
+    <div class="map-card">
+      <div class="map-visual" data-reveal>
+        <div>
+          <div class="map-pin">📍</div>
+          <div style="margin-top:20px; font-size:18px; font-weight:600;">Nairobi, Kenya</div>
+        </div>
+      </div>
+      <div class="map-text" data-reveal>
+        <h3>Working across East Africa</h3>
+        <p>Our head office is in Nairobi, but we deliver workshops, coaching and audits across counties, and travel regionally for extended engagements.</p>
+        <p>For a site visit request or in-person meeting, WhatsApp us to coordinate a date.</p>
+        <a href="https://wa.me/254734416433?text=Hello%20HINHR%2C%20I%27d%20like%20to%20arrange%20a%20site%20visit." class="btn-primary" target="_blank" rel="noopener">
+          Arrange a Site Visit
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ MINI -->
+<section class="faq-mini">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Quick Answers</span>
+      <h2 class="section-title">Before you <span class="accent">send.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">How fast will you reply?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>WhatsApp: same day (usually within a few hours during office hours). Email: within one business day.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is a discovery call really free?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Yes. The first 30-minute call is always free. We use it to understand your challenge and decide together whether an engagement makes sense. No pressure.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you sign NDAs?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Always — before we discuss anything sensitive. Templates or your own version, we're flexible.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can you present to my board?<span class="icon">+</span></button>
+        <div class="faq-answer"><p>Yes. We do board presentations, executive briefings and technical deep-dives depending on your audience.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">H</div>
+        <div><span class="logo-text">HIN<span>HR</span> Consultancy</span></div>
+      </a>
+      <p>End-to-end HR, leadership, coaching and wellness consultancy — Nairobi, Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="services.html#talent-acquisition">Talent Acquisition</a></li>
+        <li><a href="services.html#mental-health">Mental Health</a></li>
+        <li><a href="services.html#responsible-ai">Responsible AI</a></li>
+        <li><a href="services.html">All Services →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/254734416433" target="_blank" rel="noopener">WhatsApp: +254 734 416 433</a></li>
+        <li><a href="tel:+254720075334">Call: +254 720 075 334</a></li>
+        <li><a href="mailto:hinhrconsultancy@yahoo.com">hinhrconsultancy@yahoo.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> HINHR Consultancy Limited. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/254734416433?text=Hello%20HINHR" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // FAQ
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>
